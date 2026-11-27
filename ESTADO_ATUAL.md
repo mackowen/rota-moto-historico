@@ -1,6 +1,6 @@
 # Estado vigente — Campanha de limpeza documental 0313 (2026-11-27)
 
-A árvore atual do repositório oficial de histórico não contém imagens: foram removidos 1.375 PNG (144.090.884 bytes). Inventário completo: [CSV 0313](REGISTROS/0313-inventario-imagens.csv). Os 1.032 arquivos não imagem, incluindo 824 Markdown, foram preservados byte a byte. Há 167 referências Markdown em 38 documentos a capturas removidas; nenhuma foi substituída. Imagens seguem presentes nos commits anteriores, sem reescrita do histórico. Ver [Registro 0313](REGISTROS/0313.md) e [Resumo 0313](RESUMOS/0313.md). Commit/publicação serão confirmados neste estado após consulta ao GitHub.
+A árvore atual do repositório oficial de histórico não contém imagens: foram removidos 1.375 PNG (144.090.884 bytes). Inventário completo: [CSV 0313](REGISTROS/0313-inventario-imagens.csv). Os 1.032 arquivos não imagem, incluindo 824 Markdown, foram preservados byte a byte. Há 167 referências Markdown em 38 documentos a capturas removidas; nenhuma foi substituída. Imagens seguem presentes nos commits anteriores, sem reescrita do histórico. O commit `5f17081816274739708f66b6f21d9c36a79aeebc` foi publicado e confirmado igual ao HEAD remoto de `main`. Ver [Registro 0313](REGISTROS/0313.md) e [Resumo 0313](RESUMOS/0313.md).
 
 ---
 
