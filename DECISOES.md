@@ -256,3 +256,32 @@ Não resolve o travamento Browser na reorganização RETURN nem comprova concorr
 
 ### Status
 ATIVA
+
+
+## DEC-0125 — SMTP externo E2E com opt-in e allowlist
+
+### Data
+2026-11-27
+
+### Projeto
+RotaMoto Restaurante / Bootstrap E2E
+
+### Contexto
+A decisão 0312 mantinha SMTP externo desabilitado no E2E. O proprietário autorizou explicitamente manter SMTP externo tanto no E2E quanto em produção, preservando a segurança contra envios acidentais e sem misturar credenciais entre os ambientes.
+
+### Decisão
+1. SMTP externo E2E permanece desligado por padrão e só pode ser habilitado por configuração privada explícita do serviço.
+2. A ativação exige runtime `NODE_ENV=test`, banco `rotamoto_e2e`, papel de sessão/runtime `rotamoto_e2e_app`, campanha 0243, secret store protegido disponível e allowlist privada válida de destinatários de teste.
+3. Testes, convites e notificações E2E só podem enviar para destinatários da allowlist; o painel solicita confirmação para cada teste SMTP e mensagens exibem `[E2E]`/`AMBIENTE E2E`.
+4. Credenciais permanecem no secret store protegido, não em arquivos Git, fixtures com credenciais reais, logs ou relatórios. Logs/diagnósticos não registram resposta, mensagem, stack ou detalhes de autenticação do provider.
+5. A configuração oficial de produção permanece disponível sob seus gates atuais e não recebe rótulos E2E nem a política de destinatários de teste.
+6. A migration 0072 delimita o consumo do budget de teste entre os pares exatos role/banco oficial e E2E e é reversível, revogando a permissão E2E no down. Aplicação de migration exige campanha própria; esta decisão não autoriza executar migrations em bancos.
+
+### Motivo
+Permite testar um provider SMTP real quando o operador escolhe fazê-lo, reduzindo risco de envio a pessoas fora do grupo de teste e mantendo separação entre produção e E2E.
+
+### Impacto e limites
+Integração de código e migration 0072 publicada nas branches `main` em 2026-11-27. Nenhum banco foi migrado e nenhum email real foi enviado durante a campanha 0314; até a aplicação autorizada de 0072, o uso operacional E2E permanece pendente. A restrição do Registro 0312 está SUPERADA.
+
+### Status
+ATIVA — ativação E2E exige opt-in/allowlist e a migration ainda precisa ser aplicada em campanha própria.

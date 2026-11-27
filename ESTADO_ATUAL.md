@@ -1,10 +1,18 @@
+# Estado vigente — Consolidação de branches e SMTP E2E 0314 (2026-11-27)
+
+Motoboy `main` local/remoto está em `dc72ea0a9ec1af29b1a777a88a560ad43bab4b2e`; Restaurante `main` local/remoto está em `abc148bcbab3fe77e94c71a45907d9453eb6a561`. Os seis commits exclusivos anteriores do Restaurante permanecem ancestrais da branch oficial. Todos os tips locais/remotos auditados e tags permanecem presentes e alcançáveis por `main`; nenhuma branch/tag foi excluída. O contrato `companySettings.deliveryPricing` foi alinhado nos dois apps.
+
+SMTP externo E2E foi autorizado e integrado ao Restaurante, mas fica desativado por padrão. Sua ativação exige opt-in privado, secret store disponível, alvo/role/campanha exatos, destinatários autorizados e confirmação por envio; mensagens são rotuladas E2E e diagnósticos não armazenam respostas, mensagens ou stacks do servidor SMTP. A configuração oficial de produção permanece inalterada. Migration 0072 foi revisada e publicada, mas não foi aplicada a nenhum banco; uso operacional E2E aguarda aplicação autorizada e teste de integração PostgreSQL. Nenhum e-mail foi enviado. Suítes automatizadas do Motoboy/Restaurante, testes SMTP, guards E2E e paridade passaram; browser CDP não concluiu o avanço do fluxo sintético e permanece pendente. Status da campanha: **PARTIAL**. Ver [Registro 0314](REGISTROS/0314.md), [Resumo 0314](RESUMOS/0314.md) e [DEC-0125](DECISOES.md).
+
+---
+
 # Estado vigente — Campanha de limpeza documental 0313 (2026-11-27)
 
 A árvore atual do repositório oficial de histórico não contém imagens: foram removidos 1.375 PNG (144.090.884 bytes). Inventário completo: [CSV 0313](REGISTROS/0313-inventario-imagens.csv). Os 1.032 arquivos não imagem, incluindo 824 Markdown, foram preservados byte a byte. Há 167 referências Markdown em 38 documentos a capturas removidas; nenhuma foi substituída. Imagens seguem presentes nos commits anteriores, sem reescrita do histórico. O commit `5f17081816274739708f66b6f21d9c36a79aeebc` foi publicado e confirmado igual ao HEAD remoto de `main`. Ver [Registro 0313](REGISTROS/0313.md) e [Resumo 0313](RESUMOS/0313.md).
 
 ---
 
-# Estado vigente — SMTP E2E alinhado à API 0312 (2026-11-10)
+# Snapshot histórico — SMTP E2E na decisão 0312 (superado em 2026-11-27)
 
 A API E2E em 8083 não publica configuração/teste SMTP externo por isolamento. A interface de bootstrap agora informa isso na etapa E-mail 6/8, oferece a continuação local sem e-mail e não apresenta controles nem chama endpoints ausentes. A rota SMTP oficial em 8081 permanece inalterada e protegida por autorização. Verificações HTTP, teste de contrato e CDP móvel passaram; nenhum e-mail ou dado foi enviado/salvo. Restaurante commit local `20a144c`, sem push. Ver [Registro 0312](REGISTROS/0312.md), [resumo](RESUMOS/0312.md) e [evidências](EVIDENCIAS/0312/bootstrap-e2e-smtp-2026-11-10.md).
 

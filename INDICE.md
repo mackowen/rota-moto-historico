@@ -1,4 +1,11 @@
-# Campanha de limpeza do histórico documental — 2026-11-27
+# Atualizações recentes
+
+## Campanha 0314 — consolidação de branches e SMTP E2E (2026-11-27)
+
+- [Registro 0314](REGISTROS/0314.md) · [Resumo 0314](RESUMOS/0314.md)
+- Seis commits exclusivos do Restaurante integrados por fast-forward na `main`; SMTP externo E2E permanece desativado por padrão e exige opt-in privado, allowlist, confirmação por envio e identificação E2E. Motoboy/Restaurante publicados e SHAs remotos confirmados. Testes automatizados PASS; campanha PARTIAL por não executar migration 0072 (proibido nesta campanha) e browser CDP não conclusivo.
+
+## Campanha 0313 — limpeza do histórico documental (2026-11-27)
 
 - [Registro 0313](REGISTROS/0313.md) · [Resumo 0313](RESUMOS/0313.md) · [inventário detalhado](REGISTROS/0313-inventario-imagens.csv)
 - Removidas da versão atual 1.375 imagens PNG (144.090.884 bytes); 1.032 arquivos não imagem preservados. As referências visuais antigas ficam sem arquivo na árvore atual; os blobs permanecem nos commits históricos.
