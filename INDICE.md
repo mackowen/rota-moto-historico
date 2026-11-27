@@ -1,3 +1,8 @@
+# Campanha de limpeza do histórico documental — 2026-11-27
+
+- [Registro 0313](REGISTROS/0313.md) · [Resumo 0313](RESUMOS/0313.md) · [inventário detalhado](REGISTROS/0313-inventario-imagens.csv)
+- Removidas da versão atual 1.375 imagens PNG (144.090.884 bytes); 1.032 arquivos não imagem preservados. As referências visuais antigas ficam sem arquivo na árvore atual; os blobs permanecem nos commits históricos.
+
 # Bootstrap E2E / SMTP — atualização 2026-11-10
 
 - Registro: [REGISTROS/0312.md](REGISTROS/0312.md), [resumo](RESUMOS/0312.md), [evidências](EVIDENCIAS/0312/bootstrap-e2e-smtp-2026-11-10.md).

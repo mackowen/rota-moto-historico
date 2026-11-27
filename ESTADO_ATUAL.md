@@ -1,3 +1,9 @@
+# Estado vigente — Campanha de limpeza documental 0313 (2026-11-27)
+
+A árvore atual do repositório oficial de histórico não contém imagens: foram removidos 1.375 PNG (144.090.884 bytes). Inventário completo: [CSV 0313](REGISTROS/0313-inventario-imagens.csv). Os 1.032 arquivos não imagem, incluindo 824 Markdown, foram preservados byte a byte. Há 167 referências Markdown em 38 documentos a capturas removidas; nenhuma foi substituída. Imagens seguem presentes nos commits anteriores, sem reescrita do histórico. Ver [Registro 0313](REGISTROS/0313.md) e [Resumo 0313](RESUMOS/0313.md). Commit/publicação serão confirmados neste estado após consulta ao GitHub.
+
+---
+
 # Estado vigente — SMTP E2E alinhado à API 0312 (2026-11-10)
 
 A API E2E em 8083 não publica configuração/teste SMTP externo por isolamento. A interface de bootstrap agora informa isso na etapa E-mail 6/8, oferece a continuação local sem e-mail e não apresenta controles nem chama endpoints ausentes. A rota SMTP oficial em 8081 permanece inalterada e protegida por autorização. Verificações HTTP, teste de contrato e CDP móvel passaram; nenhum e-mail ou dado foi enviado/salvo. Restaurante commit local `20a144c`, sem push. Ver [Registro 0312](REGISTROS/0312.md), [resumo](RESUMOS/0312.md) e [evidências](EVIDENCIAS/0312/bootstrap-e2e-smtp-2026-11-10.md).
