@@ -1,3 +1,11 @@
+# Estado vigente — Reconciliação e migrations SMTP 0315 (2026-11-28)
+
+Motoboy `main` local/remoto permanece em `dc72ea0a9ec1af29b1a777a88a560ad43bab4b2e`. Restaurante `main` local/remoto está em `d2017fe080b5977576d35d1b6b54fb0c0600952c`, commit publicado após restaurar o checksum histórico de 0072 e adicionar 0073. As duas bases PostgreSQL receberam somente 0073 nesta campanha; 0072 já estava aplicada com checksum `adbb2719457a9dede3d634d8b13bb6eb3a7e8146a9c9c35561b72514ba528639`. Os status dos dois bancos mostram 0001–0073 aplicadas sem divergência. A função de budget SMTP concede EXECUTE aos papéis runtime oficial e E2E; a função mantém a validação exata do par sessão/base.
+
+`npm test`, `npm run test:smtp-bootstrap`, `node tests/test-postgres-migration-targets.js`, `node tests/test-backup-inventory.js`, `node tests/test-cross-app-contract-parity.js`, sintaxe e `git diff --check` passaram. `npm run test:e2e-platform-admin` não concluiu: PostgreSQL local falhou ao carregar `plpgsql.so` por símbolo binário ausente, antes do fluxo de teste. Não foi alterado ou reiniciado serviço, não houve envio SMTP real, e a validação SMTP com credenciais/recipient real não foi realizada. Status: **PARTIAL**. Ver [Registro 0315](REGISTROS/0315.md), [Resumo 0315](RESUMOS/0315.md) e [DEC-0125](DECISOES.md).
+
+---
+
 # Estado vigente — Consolidação de branches e SMTP E2E 0314 (2026-11-27)
 
 Motoboy `main` local/remoto está em `dc72ea0a9ec1af29b1a777a88a560ad43bab4b2e`; Restaurante `main` local/remoto está em `abc148bcbab3fe77e94c71a45907d9453eb6a561`. Os seis commits exclusivos anteriores do Restaurante permanecem ancestrais da branch oficial. Todos os tips locais/remotos auditados e tags permanecem presentes e alcançáveis por `main`; nenhuma branch/tag foi excluída. O contrato `companySettings.deliveryPricing` foi alinhado nos dois apps.

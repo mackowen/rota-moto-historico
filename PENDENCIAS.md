@@ -1,14 +1,22 @@
+## Atualização 0315 — aplicação e repetição de testes SMTP (2026-11-28)
+
+- **RESOLVIDO:** migrations 0072/0073 estão aplicadas em `rotamoto` e `rotamoto_e2e`; checksum de 0072 alinhado ao conteúdo já aplicado e EXECUTE E2E concedido por migration nova. Ver [Registro 0315](REGISTROS/0315.md).
+- **PENDENTE:** teste integrado `npm run test:e2e-platform-admin` precisa ser repetido após reparar a incompatibilidade local de `plpgsql.so`. Testes unitários, suíte completa do Restaurante, SMTP bootstrap e paridade cross-app passaram.
+- **PENDENTE:** validar envio SMTP externo real com opt-in explícito, credenciais válidas e destinatário autorizado. Nenhum email real foi enviado.
+- Browser CDP que já estava pendente em 0314 permanece pendente; não foi afetado por esta atualização.
+
 ## Atualização 0314 — consolidação Git e SMTP E2E (2026-11-27)
 
 - **RESOLVIDO:** os seis commits exclusivos do Restaurante estão alcançáveis pela `main`; branches auxiliares e tags foram mantidas. Ambos os aplicativos foram publicados e os SHAs locais/remotos conferidos. Ver [Registro 0314](REGISTROS/0314.md).
 - **RESOLVIDO NO CÓDIGO:** SMTP externo E2E foi habilitado com opt-in privado explícito, allowlist validada de até 50 destinatários, confirmação no painel e identificação E2E; configuração SMTP oficial preservada. DEC-0125 substitui a limitação descrita em 0312.
-- **PENDENTE:** migration 0072 não aplicada (nenhum banco foi alterado nesta campanha); antes da operação SMTP E2E, aplicar por campanha própria e verificar a conexão/autenticação/envio usando credenciais válidas e destinatário autorizado. Nenhum envio real foi feito neste trabalho.
+- **RESOLVIDO em 0315:** migrations 0072/0073 estão aplicadas nos dois bancos; o checksum original de 0072 foi preservado e a permissão E2E ficou na migration aditiva 0073. Nenhum envio SMTP real foi feito.
+- **PENDENTE:** o teste PostgreSQL E2E falhou antes do fluxo funcional porque a instalação local não carrega `plpgsql.so` (incompatibilidade binária). Validar conexão/autenticação/envio SMTP real requer opt-in e credenciais válidas com destinatário autorizado; ainda não foi executado.
 - **PENDENTE:** browser CDP sintético não completou a navegação até o formulário SMTP; os testes unitários/contratuais e suítes completas passaram. Repetir browser QA com um harness alinhado ao fluxo atual de oito etapas.
 
 ## Atualização 0312 — SMTP externo no E2E (2026-11-10)
 
 - **RESOLVIDO:** removeu-se o formulário SMTP que chamava rotas intencionalmente ausentes no E2E. A etapa explica o modo local-only; verificação de API/contrato/browser passou. Ver [Registro 0312](REGISTROS/0312.md).
-- **SUPERADA em 2026-11-27 pela DEC-0125 e campanha 0314:** a limitação de não habilitar SMTP externo no E2E não está mais vigente. Agora há ativação privada explícita e allowlist; migration 0072 ainda precisa ser aplicada em campanha posterior. Nenhum e-mail foi enviado nesta correção histórica.
+- **SUPERADA em 2026-11-27 pela DEC-0125 e campanha 0314:** a limitação de não habilitar SMTP externo no E2E não está mais vigente. Agora há ativação privada explícita e allowlist. As migrations 0072/0073 foram aplicadas em 0315; envio externo real permanece pendente de configuração e teste autorizado.
 
 ## Atualização 0311 — fluxo e comando (2026-11-10)
 

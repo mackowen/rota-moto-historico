@@ -275,13 +275,13 @@ A decisão 0312 mantinha SMTP externo desabilitado no E2E. O proprietário autor
 3. Testes, convites e notificações E2E só podem enviar para destinatários da allowlist; o painel solicita confirmação para cada teste SMTP e mensagens exibem `[E2E]`/`AMBIENTE E2E`.
 4. Credenciais permanecem no secret store protegido, não em arquivos Git, fixtures com credenciais reais, logs ou relatórios. Logs/diagnósticos não registram resposta, mensagem, stack ou detalhes de autenticação do provider.
 5. A configuração oficial de produção permanece disponível sob seus gates atuais e não recebe rótulos E2E nem a política de destinatários de teste.
-6. A migration 0072 delimita o consumo do budget de teste entre os pares exatos role/banco oficial e E2E e é reversível, revogando a permissão E2E no down. Aplicação de migration exige campanha própria; esta decisão não autoriza executar migrations em bancos.
+6. A migration 0072 delimita o consumo do budget de teste entre os pares exatos role/banco oficial e E2E. A migration aditiva 0073 concede EXECUTE ao papel E2E e revoga somente essa concessão no down, preservando o checksum aplicado de 0072. A aplicação exige autorização explícita do proprietário.
 
 ### Motivo
 Permite testar um provider SMTP real quando o operador escolhe fazê-lo, reduzindo risco de envio a pessoas fora do grupo de teste e mantendo separação entre produção e E2E.
 
 ### Impacto e limites
-Integração de código e migration 0072 publicada nas branches `main` em 2026-11-27. Nenhum banco foi migrado e nenhum email real foi enviado durante a campanha 0314; até a aplicação autorizada de 0072, o uso operacional E2E permanece pendente. A restrição do Registro 0312 está SUPERADA.
+Integração SMTP e migration 0072 foram publicadas em 2026-11-27. Em 2026-11-28 o proprietário autorizou aplicar as bases `rotamoto` e `rotamoto_e2e`; como ambas já continham 0072 com seu checksum original, a permissão E2E foi isolada na migration 0073. As duas migrations estão aplicadas nas duas bases e a função tem EXECUTE pelos papéis oficial e E2E. A suíte automatizada passou; o teste PostgreSQL E2E não iniciou porque a instalação local não conseguiu carregar `plpgsql.so` devido a incompatibilidade binária. Nenhum email real foi enviado. A restrição do Registro 0312 está SUPERADA.
 
 ### Status
-ATIVA — ativação E2E exige opt-in/allowlist e a migration ainda precisa ser aplicada em campanha própria.
+ATIVA — ativação E2E exige opt-in/allowlist; 0072/0073 estão aplicadas em `rotamoto` e `rotamoto_e2e`. Validação E2E PostgreSQL e envio SMTP real autorizado continuam sem comprovação.

@@ -1,5 +1,10 @@
 # Atualizações recentes
 
+## Campanha 0315 — reconciliação e aplicação das migrations SMTP (2026-11-28)
+
+- [Registro 0315](REGISTROS/0315.md) · [Resumo 0315](RESUMOS/0315.md)
+- Restaurado o SQL original da 0072 conforme checksum já gravado; concessão E2E publicada como migration aditiva 0073 e aplicada em `rotamoto` e `rotamoto_e2e`. `npm test`, SMTP bootstrap e paridade cross-app passaram. Teste PostgreSQL E2E bloqueado por incompatibilidade do `plpgsql.so` local; status PARTIAL. Restaurante `d2017fe` publicado.
+
 ## Campanha 0314 — consolidação de branches e SMTP E2E (2026-11-27)
 
 - [Registro 0314](REGISTROS/0314.md) · [Resumo 0314](RESUMOS/0314.md)

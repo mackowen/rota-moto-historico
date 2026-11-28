@@ -13,6 +13,8 @@ Este diretório mantém memória estruturada, local e fora dos repositórios dos
 
 ## Trabalho vigente
 
+- Campanha 0315 (2026-11-28): [registro](REGISTROS/0315.md) e [resumo](RESUMOS/0315.md). Divergência do checksum 0072 reconciliada restaurando o SQL já aplicado e separando o grant E2E na 0073. Ambas aplicadas em `rotamoto` e `rotamoto_e2e`; status das bases e privilégios conferidos. Suíte Restaurante e contrato cross-app passaram. E2E PostgreSQL permanece PARTIAL por incompatibilidade binária local ao carregar `plpgsql.so`. Restaurante `d2017fe` publicado e SHA remoto confirmado.
+
 - Campanha 0314 (2026-11-27): [registro](REGISTROS/0314.md) e [resumo](RESUMOS/0314.md). Branches auxiliares consolidadas nas `main`; SMTP externo E2E autorizado por decisão DEC-0125, com opt-in privado, allowlist e rótulo E2E. Motoboy `dc72ea0` e Restaurante `abc148b` publicados e confirmados. Estado PARTIAL: migration 0072 não aplicada e browser CDP inconclusivo; nenhum e-mail real enviado.
 
 - Campanha 0313 (2026-11-27): [registro](REGISTROS/0313.md), [resumo](RESUMOS/0313.md) e [inventário PNG](REGISTROS/0313-inventario-imagens.csv). Foram removidas 1.375 imagens da árvore atual; documentos textuais foram preservados. Commit `5f170818` publicado em `main`; os blobs antigos continuam nos commits anteriores.
