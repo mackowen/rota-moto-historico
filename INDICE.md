@@ -1,5 +1,10 @@
 # Atualizações recentes
 
+## Atualização 0317 — reinício PostgreSQL e repetição E2E (2026-11-28)
+
+- [Registro 0317](REGISTROS/0317.md) · [Resumo 0317](RESUMOS/0317.md)
+- PostgreSQL reiniciado de forma controlada e runtime confirmado em 18.7. Primeiro teste de administração E2E passou. A cadeia completa parou num fixture de bootstrap fundador incompatível com as guards atuais; sem alterações persistentes.
+
 ## Diagnóstico 0316 — incompatibilidade PostgreSQL/PL/pgSQL (2026-11-28)
 
 - [Registro 0316](REGISTROS/0316.md) · [Resumo 0316](RESUMOS/0316.md)

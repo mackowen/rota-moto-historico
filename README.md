@@ -13,6 +13,8 @@ Este diretório mantém memória estruturada, local e fora dos repositórios dos
 
 ## Trabalho vigente
 
+- Atualização 0317 (2026-11-28): [registro](REGISTROS/0317.md) e [resumo](RESUMOS/0317.md). PostgreSQL reiniciado após preflight sem sessões/transações externas e confirmado em 18.7. Primeiro E2E de administração passou; cadeia completa parou em fixture integrado fundador desatualizado quanto à identidade e latch. Não houve alteração persistente de dados ou código.
+
 - Diagnóstico 0316 (2026-11-28): [registro](REGISTROS/0316.md) e [resumo](RESUMOS/0316.md). Causa encontrada: PostgreSQL ativo 18.6 após upgrade do pacote e dos módulos para 18.7; `plpgsql.so` 18.7 depende de símbolo ausente no processo 18.6. Não houve alteração/reinício de serviço. Reinício controlado e repetição do E2E permanecem pendentes.
 
 - Campanha 0315 (2026-11-28): [registro](REGISTROS/0315.md) e [resumo](RESUMOS/0315.md). Divergência do checksum 0072 reconciliada restaurando o SQL já aplicado e separando o grant E2E na 0073. Ambas aplicadas em `rotamoto` e `rotamoto_e2e`; status das bases e privilégios conferidos. Suíte Restaurante e contrato cross-app passaram. E2E PostgreSQL permanece PARTIAL por incompatibilidade binária local ao carregar `plpgsql.so`. Restaurante `d2017fe` publicado e SHA remoto confirmado.

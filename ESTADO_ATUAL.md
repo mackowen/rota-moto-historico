@@ -1,3 +1,9 @@
+# Estado vigente — PostgreSQL 18.7 e fixture E2E 0317 (2026-11-28)
+
+O serviço PostgreSQL foi reiniciado de forma controlada após confirmar que não havia outras sessões cliente/transações abertas. Runtime ativo é 18.7. Bases `rotamoto` e `rotamoto_e2e` continuam com migrations 0001–0073 sem divergência. Primeiro teste `test-platform-admin-postgres-e2e.js` passou com rollback. A sequência completa `npm run test:e2e-platform-admin` parou no teste integrado fundador porque o fixture usa `rotamoto_app` em `rotamoto_e2e` e define o latch com `completed_at` preenchido, enquanto a guarda exige o par E2E (`rotamoto_e2e_app`/banco E2E) e latch ainda aberto. Nenhum dado persistente ou código do app foi alterado. Ver [Registro 0317](REGISTROS/0317.md) e [Resumo 0317](RESUMOS/0317.md).
+
+---
+
 # Diagnóstico vigente — incompatibilidade PostgreSQL/PL/pgSQL 0316 (2026-11-28)
 
 O PostgreSQL ativo responde como 18.6, iniciado em 27/11 às 17:37. O pacote foi atualizado de 18.6 para 18.7 entre 17:46 e 17:48 do mesmo dia, mas o processo ativo reteve o binário anterior. O `plpgsql.so` atual é 18.7 e requer `DatumGetHeapTupleHeader`, símbolo não disponível no backend 18.6. Consultas simples seguem funcionando, mas funções PL/pgSQL falham ao carregar. Causa confirmada: processo e módulo de versões diferentes após upgrade sem reinício do serviço. Nenhum serviço, pacote, configuração ou banco foi alterado nesta investigação. Reinicialização controlada e repetição do E2E estão pendentes. Ver [Registro 0316](REGISTROS/0316.md) e [Resumo 0316](RESUMOS/0316.md).

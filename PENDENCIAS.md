@@ -1,7 +1,13 @@
+## Atualização 0317 — PostgreSQL e teste E2E (2026-11-28)
+
+- **RESOLVIDO:** processo ativo foi reiniciado após o upgrade de pacote; PostgreSQL agora responde em 18.7 e PL/pgSQL carrega.
+- **PENDENTE:** alinhar o fixture `test-integrated-founder-bootstrap-postgres.js` ao login E2E `rotamoto_e2e_app` com `SET ROLE rotamoto_app` e ao latch reservado ainda com `completed_at IS NULL`; repetir a sequência completa e o terceiro serviço E2E. Primeiro teste de administração passou.
+- Migrations 0072/0073 seguem aplicadas nos dois bancos. SMTP real e Browser CDP permanecem pendentes.
+
 ## Diagnóstico 0316 — PostgreSQL/PL/pgSQL (2026-11-28)
 
 - **CAUSA CONFIRMADA:** processo ativo PostgreSQL 18.6 ficou em execução após atualização do pacote para 18.7; o `plpgsql.so` 18.7 depende de símbolo que o backend 18.6 não disponibiliza.
-- **PENDENTE:** coordenar reinicialização controlada do serviço, confirmar runtime 18.7 e repetir `npm run test:e2e-platform-admin`. Nenhum serviço foi reiniciado nesta investigação.
+- **RESOLVIDO em 0317:** serviço reiniciado de forma controlada e runtime confirmado em PostgreSQL 18.7. Ver [Registro 0317](REGISTROS/0317.md).
 - SMTP externo real e Browser CDP continuam pendentes conforme 0315.
 
 ## Atualização 0315 — aplicação e repetição de testes SMTP (2026-11-28)
