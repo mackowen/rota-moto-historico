@@ -1,5 +1,10 @@
 # Atualizações recentes
 
+## Atualização 0318 — correções cross-app e publicação (2026-11-28)
+
+- [Registro 0318](REGISTROS/0318.md) · [Resumo 0318](RESUMOS/0318.md)
+- Correções de validação de email, fixtures PostgreSQL E2E e compatibilidade de status foram publicadas nas `main` oficiais dos dois apps; SHAs remotos conferidos. Suítes e três E2E PostgreSQL passaram. Histórico atualizado nesta campanha.
+
 ## Atualização 0317 — reinício PostgreSQL e repetição E2E (2026-11-28)
 
 - [Registro 0317](REGISTROS/0317.md) · [Resumo 0317](RESUMOS/0317.md)

@@ -1,3 +1,11 @@
+# Estado vigente — Correções cross-app e commits publicados 0318 (2026-11-28)
+
+Motoboy `main` local/remoto está em `b55696ff3341089b5adabe8501ade34844a4cb27`; Restaurante `main` local/remoto está em `85f4bf3db9f2d7ade31473c6b4711ce46862faac`. Os SHAs foram consultados por `git ls-remote` e coincidem exatamente com os HEADs locais. Motoboy e Restaurante passaram `npm test`; também passaram assets check, SMTP bootstrap, E2E PostgreSQL administrativo integrado (três scripts com rollback), testes de identidade e paridade cross-app. O alias `EM ROTA` está canônico em ambos os apps e a documentação compartilhada inclui a configuração empresarial/cobrança. Restaurante usa Nodemailer 10.6.1; `npm audit` indicou zero vulnerabilidades.
+
+Os testes corrigidos de bootstrap exercitam a identidade E2E `rotamoto_e2e_app`/`rotamoto_app`, mantêm o latch pendente até ativação/MFA e passaram sem persistência por rollback. Nenhuma migration ou escrita persistente de banco foi feita nesta publicação. SMTP externo real não foi enviado e Browser CDP continua pendente. O repositório de histórico estava limpo antes da atualização 0318; a confirmação de seu novo SHA remoto será acrescentada após o push. Ver [Registro 0318](REGISTROS/0318.md) e [Resumo 0318](RESUMOS/0318.md).
+
+---
+
 # Estado vigente — PostgreSQL 18.7 e fixture E2E 0317 (2026-11-28)
 
 O serviço PostgreSQL foi reiniciado de forma controlada após confirmar que não havia outras sessões cliente/transações abertas. Runtime ativo é 18.7. Bases `rotamoto` e `rotamoto_e2e` continuam com migrations 0001–0073 sem divergência. Primeiro teste `test-platform-admin-postgres-e2e.js` passou com rollback. A sequência completa `npm run test:e2e-platform-admin` parou no teste integrado fundador porque o fixture usa `rotamoto_app` em `rotamoto_e2e` e define o latch com `completed_at` preenchido, enquanto a guarda exige o par E2E (`rotamoto_e2e_app`/banco E2E) e latch ainda aberto. Nenhum dado persistente ou código do app foi alterado. Ver [Registro 0317](REGISTROS/0317.md) e [Resumo 0317](RESUMOS/0317.md).

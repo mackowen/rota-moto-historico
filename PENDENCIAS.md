@@ -1,7 +1,14 @@
+## Atualização 0318 — publicação das correções e E2E (2026-11-28)
+
+- **RESOLVIDO:** fixtures E2E de administração/bootstrap alinhados à identidade suportada em `rotamoto_e2e` e ao latch de instalação; `npm run test:e2e-platform-admin` passou nos três scripts, com rollback. Ver [Registro 0318](REGISTROS/0318.md).
+- **RESOLVIDO:** Motoboy `main` (`b55696ff`) e Restaurante `main` (`85f4bf3`) publicados e confirmados iguais ao remoto; correção do alias compartilhado `EM ROTA` e documentação canônica empresarial/cobrança alinhada.
+- **PENDENTE:** envio SMTP externo real, que requer opt-in explícito, credenciais válidas e destinatário autorizado. Nenhum email foi enviado.
+- Browser CDP permanece pendente conforme campanhas anteriores.
+
 ## Atualização 0317 — PostgreSQL e teste E2E (2026-11-28)
 
 - **RESOLVIDO:** processo ativo foi reiniciado após o upgrade de pacote; PostgreSQL agora responde em 18.7 e PL/pgSQL carrega.
-- **PENDENTE:** alinhar o fixture `test-integrated-founder-bootstrap-postgres.js` ao login E2E `rotamoto_e2e_app` com `SET ROLE rotamoto_app` e ao latch reservado ainda com `completed_at IS NULL`; repetir a sequência completa e o terceiro serviço E2E. Primeiro teste de administração passou.
+- **RESOLVIDO em 0318:** alinhar os fixtures à identidade E2E `rotamoto_e2e_app` com `SET ROLE rotamoto_app` e ao latch reservado ainda com `completed_at IS NULL`; sequência completa passou com rollback. Ver [Registro 0318](REGISTROS/0318.md).
 - Migrations 0072/0073 seguem aplicadas nos dois bancos. SMTP real e Browser CDP permanecem pendentes.
 
 ## Diagnóstico 0316 — PostgreSQL/PL/pgSQL (2026-11-28)
@@ -13,7 +20,7 @@
 ## Atualização 0315 — aplicação e repetição de testes SMTP (2026-11-28)
 
 - **RESOLVIDO:** migrations 0072/0073 estão aplicadas em `rotamoto` e `rotamoto_e2e`; checksum de 0072 alinhado ao conteúdo já aplicado e EXECUTE E2E concedido por migration nova. Ver [Registro 0315](REGISTROS/0315.md).
-- **PENDENTE:** teste integrado `npm run test:e2e-platform-admin` precisa ser repetido após reparar a incompatibilidade local de `plpgsql.so`. Testes unitários, suíte completa do Restaurante, SMTP bootstrap e paridade cross-app passaram.
+- **RESOLVIDO em 0318:** após o reinício, `npm run test:e2e-platform-admin` passou nos três casos com rollback. Ver [Registro 0318](REGISTROS/0318.md).
 - **PENDENTE:** validar envio SMTP externo real com opt-in explícito, credenciais válidas e destinatário autorizado. Nenhum email real foi enviado.
 - Browser CDP que já estava pendente em 0314 permanece pendente; não foi afetado por esta atualização.
 
