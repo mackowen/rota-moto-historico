@@ -1,5 +1,10 @@
 # Atualizações recentes
 
+## Diagnóstico 0316 — incompatibilidade PostgreSQL/PL/pgSQL (2026-11-28)
+
+- [Registro 0316](REGISTROS/0316.md) · [Resumo 0316](RESUMOS/0316.md)
+- O servidor ativo permaneceu em PostgreSQL 18.6 enquanto o pacote e `plpgsql.so` foram atualizados para 18.7. O módulo 18.7 requer símbolo não fornecido pelo backend 18.6. Reinício controlado e repetição do teste E2E pendentes; nenhum serviço/configuração foi alterado.
+
 ## Campanha 0315 — reconciliação e aplicação das migrations SMTP (2026-11-28)
 
 - [Registro 0315](REGISTROS/0315.md) · [Resumo 0315](RESUMOS/0315.md)

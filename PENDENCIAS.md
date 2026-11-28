@@ -1,3 +1,9 @@
+## Diagnóstico 0316 — PostgreSQL/PL/pgSQL (2026-11-28)
+
+- **CAUSA CONFIRMADA:** processo ativo PostgreSQL 18.6 ficou em execução após atualização do pacote para 18.7; o `plpgsql.so` 18.7 depende de símbolo que o backend 18.6 não disponibiliza.
+- **PENDENTE:** coordenar reinicialização controlada do serviço, confirmar runtime 18.7 e repetir `npm run test:e2e-platform-admin`. Nenhum serviço foi reiniciado nesta investigação.
+- SMTP externo real e Browser CDP continuam pendentes conforme 0315.
+
 ## Atualização 0315 — aplicação e repetição de testes SMTP (2026-11-28)
 
 - **RESOLVIDO:** migrations 0072/0073 estão aplicadas em `rotamoto` e `rotamoto_e2e`; checksum de 0072 alinhado ao conteúdo já aplicado e EXECUTE E2E concedido por migration nova. Ver [Registro 0315](REGISTROS/0315.md).

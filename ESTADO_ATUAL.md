@@ -1,3 +1,9 @@
+# Diagnóstico vigente — incompatibilidade PostgreSQL/PL/pgSQL 0316 (2026-11-28)
+
+O PostgreSQL ativo responde como 18.6, iniciado em 27/11 às 17:37. O pacote foi atualizado de 18.6 para 18.7 entre 17:46 e 17:48 do mesmo dia, mas o processo ativo reteve o binário anterior. O `plpgsql.so` atual é 18.7 e requer `DatumGetHeapTupleHeader`, símbolo não disponível no backend 18.6. Consultas simples seguem funcionando, mas funções PL/pgSQL falham ao carregar. Causa confirmada: processo e módulo de versões diferentes após upgrade sem reinício do serviço. Nenhum serviço, pacote, configuração ou banco foi alterado nesta investigação. Reinicialização controlada e repetição do E2E estão pendentes. Ver [Registro 0316](REGISTROS/0316.md) e [Resumo 0316](RESUMOS/0316.md).
+
+---
+
 # Estado vigente — Reconciliação e migrations SMTP 0315 (2026-11-28)
 
 Motoboy `main` local/remoto permanece em `dc72ea0a9ec1af29b1a777a88a560ad43bab4b2e`. Restaurante `main` local/remoto está em `d2017fe080b5977576d35d1b6b54fb0c0600952c`, commit publicado após restaurar o checksum histórico de 0072 e adicionar 0073. As duas bases PostgreSQL receberam somente 0073 nesta campanha; 0072 já estava aplicada com checksum `adbb2719457a9dede3d634d8b13bb6eb3a7e8146a9c9c35561b72514ba528639`. Os status dos dois bancos mostram 0001–0073 aplicadas sem divergência. A função de budget SMTP concede EXECUTE aos papéis runtime oficial e E2E; a função mantém a validação exata do par sessão/base.

@@ -13,6 +13,8 @@ Este diretório mantém memória estruturada, local e fora dos repositórios dos
 
 ## Trabalho vigente
 
+- Diagnóstico 0316 (2026-11-28): [registro](REGISTROS/0316.md) e [resumo](RESUMOS/0316.md). Causa encontrada: PostgreSQL ativo 18.6 após upgrade do pacote e dos módulos para 18.7; `plpgsql.so` 18.7 depende de símbolo ausente no processo 18.6. Não houve alteração/reinício de serviço. Reinício controlado e repetição do E2E permanecem pendentes.
+
 - Campanha 0315 (2026-11-28): [registro](REGISTROS/0315.md) e [resumo](RESUMOS/0315.md). Divergência do checksum 0072 reconciliada restaurando o SQL já aplicado e separando o grant E2E na 0073. Ambas aplicadas em `rotamoto` e `rotamoto_e2e`; status das bases e privilégios conferidos. Suíte Restaurante e contrato cross-app passaram. E2E PostgreSQL permanece PARTIAL por incompatibilidade binária local ao carregar `plpgsql.so`. Restaurante `d2017fe` publicado e SHA remoto confirmado.
 
 - Campanha 0314 (2026-11-27): [registro](REGISTROS/0314.md) e [resumo](RESUMOS/0314.md). Branches auxiliares consolidadas nas `main`; SMTP externo E2E autorizado por decisão DEC-0125, com opt-in privado, allowlist e rótulo E2E. Motoboy `dc72ea0` e Restaurante `abc148b` publicados e confirmados. Estado PARTIAL: migration 0072 não aplicada e browser CDP inconclusivo; nenhum e-mail real enviado.
